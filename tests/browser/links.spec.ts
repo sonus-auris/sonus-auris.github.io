@@ -197,13 +197,15 @@ test.describe("primary navigation and footer chrome", () => {
     ).toHaveAttribute("href", "/privacy/#recording-responsibly");
   });
 
-  test("every route offers a way back to the homepage", async ({ page }) => {
-    for (const route of ROUTES) {
+  // Isolate documents so navigating to the next route cannot abort the
+  // previous route's schema fetch. Loader readiness has its own HTTPS suite.
+  for (const route of ROUTES) {
+    test(`${route} offers a way back to the homepage`, async ({ page }) => {
       await page.goto(route);
       const home = page.locator('a[href="/"]').first();
       await expect(home, `${route} has no link home`).toBeVisible();
-    }
-  });
+    });
+  }
 
   test("the legal pages keep their back link and reach the homepage", async ({
     page,

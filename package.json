@@ -33,7 +33,14 @@
   "overrides": {
     "js-yaml": "^4.3.2",
     "sharp": "^0.35.4",
-    "svgo": "^4.1.0"
+    "svgo": {
+      ".": "^4.1.0",
+      "css-what": "^8.1.0",
+      "css-select": {
+        ".": "^7.0.0",
+        "domutils": "^4.1.2"
+      }
+    }
   },
   "oresLint": {
     "note": "Declared, not installed. ores-lint resolves these from a global install - see .ores-lint/README.md",
