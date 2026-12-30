@@ -200,6 +200,8 @@ test.describe("primary navigation and footer chrome", () => {
   test("every route offers a way back to the homepage", async ({ page }) => {
     for (const route of ROUTES) {
       await page.goto(route);
+      // Navigation must not cancel the preceding route's schema fetch.
+      await page.waitForFunction(() => "__ORES_WASM_LOADER__" in globalThis);
       const home = page.locator('a[href="/"]').first();
       await expect(home, `${route} has no link home`).toBeVisible();
     }
